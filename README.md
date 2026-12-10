@@ -1,32 +1,55 @@
 # Meeting Room Conflict Detector
-A C++ console application for corporate meeting room management that validates booking times, detects overlapping schedules, extends existing meetings, sorts timetables chronologically, and reports errors via exceptions.
 
-Features
-Time Validation: Rejects out-of-range hours/minutes and bookings where the end time is not later than the start time.
+| Field | Details |
+| --- | --- |
+| **Student Name** | Vidya Tibrewala |
+| **Roll Number** | 25EACAD112 |
+| **Language** | C++ |
 
-Conflict Detection (==): Checks whether two bookings overlap in time while allowing back-to-back meetings.
+---
 
-Chronological Ordering (<): Sorts confirmed bookings within each room by start time (and end time on ties).
+## 1. Problem Overview
 
-Booking Extension (+=): Extends a meeting's duration by a given number of minutes while enforcing daily limits (24:00) and checking for overlaps.
+The **Meeting Room Conflict Detector** manages meeting bookings across corporate rooms, validates booking times, detects overlapping schedules using operator overloading, sorts timetables chronologically, extends meetings safely, and handles invalid inputs or conflicts through exceptions.
 
-Exception Handling: Throws and catches errors for invalid times, scheduling conflicts, missing rooms/meetings, and capacity limits.
+---
 
-Timetable Output: Prints confirmed meetings in time order for every registered room.
+## 2. Core OOP Concepts Used
 
-Classes & Structure
-Booking: Stores meeting title, start time, and end time (in minutes from 00:00), and overloads ==, <, and +=.
+* **Classes & Objects:** Implemented via `Booking`, `Room`, and `BookingDesk` classes.
+* **Constructors:** Default and parameterized constructors initialize objects and validate input data.
+* **Array of Objects:** `Room` stores an array of `Booking` objects, and `BookingDesk` stores an array of `Room` objects.
+* **Operator Overloading:**
+* `==` : Detects overlapping time slots between two bookings.
+* `<` : Orders bookings chronologically by start time (and end time on ties).
+* `+=` : Extends a booking's end time by a given number of minutes.
 
-Room: Holds an array of Booking objects, checks conflicts, sorts bookings, handles extensions, and prints the room's timetable.
 
-BookingDesk: Manages an array of Room objects and coordinates room registration, booking, extending, and timetable display.
+* **Exception Handling:** Uses `try`, `throw`, and `catch` for invalid times, overlapping bookings, extension conflicts, and missing rooms/meetings.
 
-How to Compile and Run
-Bash
+---
+
+## 3. Class Structure
+
+* **`Booking`**: Stores meeting title, start time, and end time (in minutes from `00:00`), and overloads `==`, `<`, and `+=`.
+* **`Room`**: Manages an array of `Booking` objects, checks conflicts, sorts bookings, handles extensions, and prints the room timetable.
+* **`BookingDesk`**: Manages an array of `Room` objects and coordinates room registration, booking, extending, and final timetable output.
+
+---
+
+## 4. Compilation & Execution
+
+```bash
 g++ -std=c++11 -Wall -Wextra main.cpp -o conflict_detector
 ./conflict_detector
-Sample Output
-Plaintext
+
+```
+
+---
+
+## 5. Sample Output
+
+```text
 Booking Error: Invalid booking: end time must be later than start time.
 Booking Error: Booking conflict detected in room.
 Extend Error: Extension conflict: extended time overlaps another meeting.
@@ -41,3 +64,5 @@ Room: Conference Hall
 Room: Meeting Room 1
 ------------------------
   No bookings.
+
+```
